@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import app from "./app";
 import { envs } from "./config";
+import { connectDB } from "./core/database/mongodb/connection";
 import { logger } from "./shared/utils/logger.util";
 
 dotenv.config({});
@@ -10,6 +11,7 @@ let server: import("http").Server;
 async function bootstrap() {
   try {
     // Database connection with retry
+    await connectDB();
     logger.info("🚀 Database connected");
 
     server = app.listen(envs.port, () => {
